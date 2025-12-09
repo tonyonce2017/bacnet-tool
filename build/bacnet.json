@@ -1,0 +1,28 @@
+[
+  {
+    "device_name": "test",
+    "device_instance": 100,
+    "ip": "192.168.20.91",
+    "port": 47808,
+    "objects": [
+      {
+        "object_type": "AnalogInput",
+        "object_instance": 1,
+        "properties": [
+          {
+            "property_name": "temperature2",
+            "property_type": 85,
+            "array_index": 1,
+            "value_type": "float32"
+          },
+          {
+            "property_name": "temperature3",
+            "property_type": 85,
+            "array_index": 2,
+            "value_type": "float32"
+          }
+        ]
+      }
+    ]
+  }
+]

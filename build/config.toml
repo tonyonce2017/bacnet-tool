@@ -1,0 +1,20 @@
+# config.toml
+[general]
+tenant_id = "test"
+
+[logger]
+level = "info"
+path = "logs/app.log"
+max_size = 100
+max_backup = 10
+max_age = 30
+compress = true
+
+[mqtt]
+addr = "tcp://192.168.1.90:61613"
+username = "admin"
+password = "password@"
+
+[bacnet]
+local_port = 47809
+fetch_interval = 15

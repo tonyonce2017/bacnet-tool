@@ -1,0 +1,6 @@
+//topic: bacnet/properties/<tenant_id>/set
+{
+  "device_name": "test",
+  "property": "temperature1",
+  "value": 12
+}

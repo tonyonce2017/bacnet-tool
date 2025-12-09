@@ -2,63 +2,41 @@ package main
 
 import (
 	"github.com/spf13/viper"
-	"time"
 )
 
 // Config 应用配置
 type Config struct {
-	General  GeneralConfig  `mapstructure:"general"`
-	Server   ServerConfig   `mapstructure:"server"`
-	Database DatabaseConfig `mapstructure:"database"`
-	JWT      JWTConfig      `mapstructure:"jwt"`
-	Logger   LoggerConfig   `mapstructure:"logger"`
-	Cache    Cache          `mapstructure:"cache"`
+	Logger  LoggerConfig `mapstructure:"logger"`
+	Bacnet  Bacnet       `mapstructure:"bacnet"`
+	Mqtt    Mqtt         `mapstructure:"mqtt"`
+	General General      `mapstructure:"general"`
 }
 
-// ServerConfig 服务器配置
-type ServerConfig struct {
-	Port int `mapstructure:"port"`
+type General struct {
+	TenantId string `mapstructure:"tenant_id"`
 }
 
-// DatabaseConfig 数据库配置
-type DatabaseConfig struct {
-	Type            string        `mapstructure:"type"`
-	DSN             string        `mapstructure:"dsn"`
-	MaxIdleConns    int           `mapstructure:"max_idle_conns"`
-	MaxOpenConns    int           `mapstructure:"max_open_conns"`
-	ConnMaxLifetime time.Duration `mapstructure:"conn_max_lifetime"`
+// Bacnet 服务器配置
+type Bacnet struct {
+	LocalPort     int `mapstructure:"local_port"`
+	FetchInterval int `mapstructure:"fetch_interval"`
 }
 
-// JWTConfig JWT配置
-type JWTConfig struct {
-	Secret string        `mapstructure:"secret"`
-	Expire time.Duration `mapstructure:"expire"`
+// Mqtt mqtt配置
+type Mqtt struct {
+	Addr     string `mapstructure:"addr"`
+	Username string `mapstructure:"username"`
+	Password string `mapstructure:"password"`
 }
 
 // LoggerConfig 日志配置
 type LoggerConfig struct {
-	Level        string `mapstructure:"level"`
-	Path         string `mapstructure:"path"`
-	MaxSize      int    `mapstructure:"max_size"`
-	MaxBackup    int    `mapstructure:"max_backup"`
-	MaxAge       int    `mapstructure:"max_age"`
-	Compress     bool   `mapstructure:"compress"`
-	Format       string `mapstructure:"format"`
-	PushURL      string `mapstructure:"push_url"`
-	PushInterval int    `mapstructure:"push_interval"`
-}
-
-// Cache 缓存配置
-type Cache struct {
-	Type     int    `mapstructure:"type"`
-	Addr     string `mapstructure:"addr"`
-	Password string `mapstructure:"password"`
-	DB       int    `mapstructure:"db"`
-}
-
-// GeneralConfig 通用配置
-type GeneralConfig struct {
-	IoReaderTimeout int `mapstructure:"io-reader-timeout"`
+	Level     string `mapstructure:"level"`
+	Path      string `mapstructure:"path"`
+	MaxSize   int    `mapstructure:"max_size"`
+	MaxBackup int    `mapstructure:"max_backup"`
+	MaxAge    int    `mapstructure:"max_age"`
+	Compress  bool   `mapstructure:"compress"`
 }
 
 // InitConfig 初始化配置

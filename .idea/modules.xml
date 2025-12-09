@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/ba-tool.iml" filepath="$PROJECT_DIR$/.idea/ba-tool.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/bacnet-tool.iml" filepath="$PROJECT_DIR$/.idea/bacnet-tool.iml" />
     </modules>
   </component>
 </project>

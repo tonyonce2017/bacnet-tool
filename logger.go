@@ -4,13 +4,12 @@ import (
 	"github.com/natefinch/lumberjack"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
-	"loki-iot/internal/pkg/config"
 	"os"
 	"time"
 )
 
 // InitLogger 初始化日志
-func InitLogger(cfg *config.LoggerConfig) (*zap.Logger, error) {
+func InitLogger(cfg *LoggerConfig) (*zap.Logger, error) {
 	// 1. 配置日志文件轮换
 	lumberjackLogger := &lumberjack.Logger{
 		Filename:   cfg.Path,

@@ -1,0 +1,10 @@
+//topic: bacnet/properties/<tenant_id>/upload
+{
+  "device_name": "test", //设备名称
+  "properties": [ //属性列表
+    {
+      "name": "temperature1", //属性名称
+      "value": 1.1 //属性值
+    }
+  ]
+}
